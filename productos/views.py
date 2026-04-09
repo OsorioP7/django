@@ -1,6 +1,9 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Producto
 
+def home(request):
+    return render(request, 'productos/index.html')
+
 # READ (ver lista)
 def lista_productos(request):
     productos = Producto.objects.all()

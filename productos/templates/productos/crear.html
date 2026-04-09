@@ -1,43 +1,38 @@
-{% extends 'productos/base.html' %}
+﻿{% extends 'productos/base.html' %}
+
+{% block title %}Crear Producto | Product Manager App{% endblock %}
 
 {% block content %}
-
 <div class="row justify-content-center">
-    <div class="col-md-6">
-
-        <div class="card p-4 shadow bg-light text-dark">
-            <h2 class="text-center mb-4">Crear Producto</h2>
+    <div class="col-lg-7 col-xl-6">
+        <div class="glass-card p-4 p-md-5">
+            <h2 class="text-center mb-1 fw-bold">Crear Producto</h2>
+            <p class="text-center text-light-emphasis mb-4">Completa la informacion para registrarlo.</p>
 
             <form method="POST">
                 {% csrf_token %}
 
                 <div class="mb-3">
-                    <label class="form-label">Nombre</label>
-                    <input type="text" name="nombre" class="form-control">
+                    <label class="form-label fw-semibold">Nombre</label>
+                    <input type="text" name="nombre" class="form-control form-control-lg" required>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Precio</label>
-                    <input type="number" name="precio" class="form-control">
+                    <label class="form-label fw-semibold">Precio</label>
+                    <input type="number" name="precio" class="form-control form-control-lg" step="0.01" min="0" required>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Descripción</label>
-                    <textarea name="descripcion" class="form-control"></textarea>
+                    <label class="form-label fw-semibold">Descripcion</label>
+                    <textarea name="descripcion" class="form-control" rows="4"></textarea>
                 </div>
 
-                <div class="d-grid">
-                    <button class="btn btn-success">Guardar</button>
+                <div class="d-grid d-md-flex gap-2 justify-content-md-end mt-4">
+                    <a href="{% url 'lista_productos' %}" class="btn btn-outline-light">Cancelar</a>
+                    <button class="btn btn-modern px-4">Guardar</button>
                 </div>
             </form>
-
-            <div class="text-center mt-3">
-                <a href="{% url 'lista_productos' %}">Volver</a>
-            </div>
-
         </div>
-
     </div>
 </div>
-
 {% endblock %}

@@ -1,28 +1,41 @@
 {% extends 'productos/base.html' %}
 
+{% block title %}Productos | Product Manager App{% endblock %}
+
 {% block content %}
 
-<h1 class="text-center mb-4">Lista de Productos</h1>
+<section class="mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <h1 class="fw-bold mb-1">Lista de Productos</h1>
+            <p class="mb-0 text-light-emphasis">Gestiona tu inventario con un dise&ntilde;o claro y ordenado.</p>
+        </div>
+        <a href="{% url 'crear_producto' %}" class="btn btn-modern px-4">+ Crear producto</a>
+    </div>
+</section>
 
-<div class="text-end mb-3">
-    <a href="{% url 'crear_producto' %}" class="btn btn-success">+ Crear Producto</a>
-</div>
-
-{% for producto in productos %}
-    <div class="card mb-3 shadow bg-light text-dark">
-        <div class="card-body">
-            <h5>{{ producto.nombre }}</h5>
-            <p><strong>Precio:</strong> ${{ producto.precio }}</p>
-            <p>{{ producto.descripcion }}</p>
-
-            <a href="{% url 'editar_producto' producto.id %}" class="btn btn-warning btn-sm">Editar</a>
-            <a href="{% url 'eliminar_producto' producto.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+<div class="row g-4">
+    {% for producto in productos %}
+    <div class="col-12 col-md-6 col-lg-4">
+        <article class="glass-card h-100 p-4">
+            <h5 class="fw-semibold mb-3">{{ producto.nombre }}</h5>
+            <p class="mb-2"><span class="text-light-emphasis">Precio:</span> <strong>${{ producto.precio }}</strong></p>
+            <p class="text-light-emphasis mb-4">{{ producto.descripcion|default:"Sin descripci&oacute;n disponible." }}</p>
+            <div class="d-flex gap-2 mt-auto">
+                <a href="{% url 'editar_producto' producto.id %}" class="btn btn-warning btn-sm flex-fill">Editar</a>
+                <a href="{% url 'eliminar_producto' producto.id %}" class="btn btn-danger btn-sm flex-fill">Eliminar</a>
+            </div>
+        </article>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="glass-card p-5 text-center">
+            <h4 class="mb-2">A&uacute;n no hay productos</h4>
+            <p class="text-light-emphasis mb-4">Empieza agregando el primero para verlos aqu&iacute;.</p>
+            <a href="{% url 'crear_producto' %}" class="btn btn-modern">Crear producto</a>
         </div>
     </div>
-{% empty %}
-    <div class="alert alert-info text-center">
-        No hay productos registrados
-    </div>
-{% endfor %}
+    {% endfor %}
+</div>
 
 {% endblock %}

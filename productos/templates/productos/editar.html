@@ -1,43 +1,38 @@
-{% extends 'productos/base.html' %}
+﻿{% extends 'productos/base.html' %}
+
+{% block title %}Editar Producto | Product Manager App{% endblock %}
 
 {% block content %}
-
 <div class="row justify-content-center">
-    <div class="col-md-6">
-
-        <div class="card p-4 shadow bg-light text-dark">
-            <h2 class="text-center mb-4">Editar Producto</h2>
+    <div class="col-lg-7 col-xl-6">
+        <div class="glass-card p-4 p-md-5">
+            <h2 class="text-center mb-1 fw-bold">Editar Producto</h2>
+            <p class="text-center text-light-emphasis mb-4">Actualiza la informacion del producto seleccionado.</p>
 
             <form method="POST">
                 {% csrf_token %}
 
                 <div class="mb-3">
-                    <label class="form-label">Nombre</label>
-                    <input type="text" name="nombre" class="form-control" value="{{ producto.nombre }}">
+                    <label class="form-label fw-semibold">Nombre</label>
+                    <input type="text" name="nombre" class="form-control form-control-lg" value="{{ producto.nombre }}" required>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Precio</label>
-                    <input type="number" name="precio" class="form-control" value="{{ producto.precio }}">
+                    <label class="form-label fw-semibold">Precio</label>
+                    <input type="number" name="precio" class="form-control form-control-lg" value="{{ producto.precio }}" step="0.01" min="0" required>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Descripción</label>
-                    <textarea name="descripcion" class="form-control">{{ producto.descripcion }}</textarea>
+                    <label class="form-label fw-semibold">Descripcion</label>
+                    <textarea name="descripcion" class="form-control" rows="4">{{ producto.descripcion }}</textarea>
                 </div>
 
-                <div class="d-grid">
-                    <button class="btn btn-warning">Actualizar</button>
+                <div class="d-grid d-md-flex gap-2 justify-content-md-end mt-4">
+                    <a href="{% url 'lista_productos' %}" class="btn btn-outline-light">Cancelar</a>
+                    <button class="btn btn-warning px-4">Actualizar</button>
                 </div>
             </form>
-
-            <div class="text-center mt-3">
-                <a href="{% url 'lista_productos' %}">Volver</a>
-            </div>
-
         </div>
-
     </div>
 </div>
-
 {% endblock %}

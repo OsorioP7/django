@@ -1,0 +1,19 @@
+{% extends 'productos/base.html' %}
+
+{% block title %}Home | Product Manager App{% endblock %}
+
+{% block content %}
+<section class="d-flex align-items-center justify-content-center" style="min-height: calc(100vh - 180px);">
+    <div class="glass-card p-4 p-md-5 text-center mx-auto" style="max-width: 860px;">
+        <span class="badge rounded-pill text-bg-light mb-3 px-3 py-2">Django + Bootstrap</span>
+        <h1 class="display-4 fw-bold mb-3">Product Manager App</h1>
+        <p class="lead mb-4 text-light-emphasis">
+            Administra tu CRUD de productos de forma simple: crea, edita, elimina y visualiza todo en una interfaz moderna y clara.
+        </p>
+        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+            <a href="{% url 'lista_productos' %}" class="btn btn-modern btn-lg px-4">Ver lista de productos</a>
+            <a href="{% url 'crear_producto' %}" class="btn btn-outline-light btn-lg px-4">Crear un producto</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
