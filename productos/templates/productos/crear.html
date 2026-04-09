@@ -1,0 +1,43 @@
+{% extends 'productos/base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+
+        <div class="card p-4 shadow bg-light text-dark">
+            <h2 class="text-center mb-4">Crear Producto</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre</label>
+                    <input type="text" name="nombre" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Precio</label>
+                    <input type="number" name="precio" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Descripción</label>
+                    <textarea name="descripcion" class="form-control"></textarea>
+                </div>
+
+                <div class="d-grid">
+                    <button class="btn btn-success">Guardar</button>
+                </div>
+            </form>
+
+            <div class="text-center mt-3">
+                <a href="{% url 'lista_productos' %}">Volver</a>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

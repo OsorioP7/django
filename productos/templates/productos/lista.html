@@ -1,0 +1,28 @@
+{% extends 'productos/base.html' %}
+
+{% block content %}
+
+<h1 class="text-center mb-4">Lista de Productos</h1>
+
+<div class="text-end mb-3">
+    <a href="{% url 'crear_producto' %}" class="btn btn-success">+ Crear Producto</a>
+</div>
+
+{% for producto in productos %}
+    <div class="card mb-3 shadow bg-light text-dark">
+        <div class="card-body">
+            <h5>{{ producto.nombre }}</h5>
+            <p><strong>Precio:</strong> ${{ producto.precio }}</p>
+            <p>{{ producto.descripcion }}</p>
+
+            <a href="{% url 'editar_producto' producto.id %}" class="btn btn-warning btn-sm">Editar</a>
+            <a href="{% url 'eliminar_producto' producto.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+        </div>
+    </div>
+{% empty %}
+    <div class="alert alert-info text-center">
+        No hay productos registrados
+    </div>
+{% endfor %}
+
+{% endblock %}
